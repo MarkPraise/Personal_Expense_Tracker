@@ -1,13 +1,14 @@
 import datetime
 import json
+from user import User
 
 
 class Expenses:
     categories:list = ["Food","Transportation","Education","Entertainment","Bills","Health","Shopping"]
-    
-    def __init__(self,category,desc,amount):
-        self.validate_category(category)   # Validates the category to ensure the correct one is only choosen
 
+    def __init__(self,category,desc,amount,user_id):
+        self.validate_category(category)   # Validates the category to ensure the correct one is only choosen
+        self.user_id = user_id
         self.date = datetime.datetime.now().date()
         self.category:list = category
         self.description:str = desc
@@ -36,7 +37,8 @@ class Expenses:
     def add_expense(self):
         with open("expenses.json","a") as file:
             expense = {
-                        "expenses_id":self.id,
+                        "id":self.id,
+                        "user_id":self.user_id,
                         "category":self.category,
                         "description":self.description,
                         "amount":self.amount,
