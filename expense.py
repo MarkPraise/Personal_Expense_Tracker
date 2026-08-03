@@ -77,18 +77,49 @@ class Expenses:
     def get_user_expenses(cls,user_id):
         return list(filter(lambda expense: expense["user_id"] == user_id ,cls.get_expenses()))
 
+
+    
+    @classmethod
+    def str_date_to_yymmdd(cls,date:str):
+        year,month,day = date.split("-")
+        return  datetime.date(int(year),int(month),int(day))
+
+    @classmethod
+    def get_user_expenses_by_date(cls,user_id,date,metric):
+        user_expense:list = cls.get_user_expenses(user_id)
+    
+        user_expense:list = list(map(lambda expense:{"id":expense["id"],"user_id":expense["user_id"],"category":expense["category"],"description":expense["description"],"amount":expense["amount"],"date":cls.str_date_to_yymmdd(expense["date"])},user_expense))
+        match metric:
+            case "af":                
+                return list(filter(lambda expense: expense["date"] > date,user_expense))
+            case "bf":
+                return list(filter(lambda expense: expense["date"] < date,user_expense))
+            case "on":
+                  return list(filter(lambda expense: expense["date"] == date,user_expense))
+        
+    
     @classmethod
     def get_user_expenses_by_category(cls,user_id,value):
          user_expenses = cls.get_user_expenses(user_id)
 
          return list(filter(lambda expense: expense["category"] == value ,user_expenses))
+    
+    @classmethod
+    def get_user_expenses_by_amount(cls,user_id,amount,metric):
+        expenses = cls.get_user_expenses(user_id)
+        match metric:
+            case "gt":
+                  return list(filter(lambda expense: int(expense["amount"]) > amount, expenses))
+            case "lt":
+                return list(filter(lambda expense:int(expense["amount"]) < amount, expenses))
+            case "et":
+                return list(filter(lambda expense:int(expense["amount"]) == amount, expenses))
 
     def duplicates_exist(self)->bool:
         expenses = self.get_expenses()
         duplicates = list(filter(lambda ex:ex["category"]==self.category and ex["description"] == self.description and ex["amount"]== self.amount, expenses))
 
         return len(duplicates)!=0
-            
 
 
 if __name__=="__main__":
