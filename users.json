@@ -1,0 +1,37 @@
+[
+  {
+    "username": "GOAT",
+    "id": 3,
+    "first_name": "Judas",
+    "last_name": "Messi",
+    "password": 5691
+  },
+  {
+    "username": "Mark Handsome",
+    "id": 7,
+    "first_name": "Mark",
+    "last_name": "Praise",
+    "password": "1324"
+  },
+  {
+    "username": "Johnny_Bobo",
+    "id": 9,
+    "first_name": "John",
+    "last_name": "Bobo",
+    "password": "9876ytgg"
+  },
+  {
+    "username": "Johnny BOBO",
+    "id": 10,
+    "first_name": "John",
+    "last_name": "Queens",
+    "password": "9876ytgg"
+  },
+  {
+    "username": "ShineShine",
+    "id": 11,
+    "first_name": "Gift",
+    "last_name": "Okon",
+    "password": "2013GiftDaniel"
+  }
+]

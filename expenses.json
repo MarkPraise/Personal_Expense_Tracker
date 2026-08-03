@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "user_id": 3,
+    "category": "Food",
+    "description": "Lunch",
+    "amount": "2400",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 2,
+    "user_id": 3,
+    "category": "Food",
+    "description": "Dinner",
+    "amount": "1230",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 3,
+    "user_id": 3,
+    "category": "Entertainment",
+    "description": "Bought a ticket for a cinema Show.",
+    "amount": "2100",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 4,
+    "user_id": 3,
+    "category": "Health",
+    "description": "Drugs",
+    "amount": "1122",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 5,
+    "user_id": 3,
+    "category": "Food",
+    "description": "Dinner",
+    "amount": "4028",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 6,
+    "user_id": 11,
+    "category": "Shopping",
+    "description": "Toiletries at De choice Mall",
+    "amount": "23421",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 7,
+    "user_id": 9,
+    "category": "Entertainment",
+    "description": "Football Match: El classico",
+    "amount": "230",
+    "date": "2026-08-03"
+  },
+  {
+    "id": 8,
+    "user_id": 9,
+    "category": "Food",
+    "description": "Brunch",
+    "amount": "100",
+    "date": "2026-08-07"
+  },
+  {
+    "id": 9,
+    "user_id": 3,
+    "category": "Food",
+    "description": "Dinner",
+    "amount": 1230,
+    "date": "2026-08-01"
+  },
+  {
+    "id": 10,
+    "user_id": 3,
+    "category": "Food",
+    "description": "Dinner",
+    "amount": 1230,
+    "date": "2026-08-03"
+  }
+]
