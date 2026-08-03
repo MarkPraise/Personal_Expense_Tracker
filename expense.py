@@ -47,7 +47,7 @@ class Expenses:
             
             #If the expenses.json file is empty
             if not self.count_of_expenses():               
-                json.dump([expense],file)
+                json.dump([expense],file,indent=2)
                               
             # if the expenses.json is not empty
             else:
@@ -73,6 +73,16 @@ class Expenses:
          with open("expenses.json","r") as expenses_json:
               return json.load(expenses_json)
 
+    @classmethod
+    def get_user_expenses(cls,user_id):
+        return list(filter(lambda expense: expense["user_id"] == user_id ,cls.get_expenses()))
+
+    @classmethod
+    def get_user_expenses_by_category(cls,user_id,value):
+         user_expenses = cls.get_user_expenses(user_id)
+
+         return list(filter(lambda expense: expense["category"] == value ,user_expenses))
+
     def duplicates_exist(self)->bool:
         expenses = self.get_expenses()
         duplicates = list(filter(lambda ex:ex["category"]==self.category and ex["description"] == self.description and ex["amount"]== self.amount, expenses))
@@ -80,9 +90,8 @@ class Expenses:
         return len(duplicates)!=0
             
 
-              
 
-            
-expense = Expenses("Entertainment","Mind your language",160000)
-print(expense)
-expense.add_expense()
+if __name__=="__main__":
+    expense = Expenses("Entertainment","Mind your language",160000)
+    print(expense)
+    expense.add_expense()

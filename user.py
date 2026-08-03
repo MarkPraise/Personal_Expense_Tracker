@@ -28,10 +28,10 @@ class User:
                 return []
 
     @classmethod
-    def get_user(cls,username,password):
-        user = list(filter(lambda user: user.get("username")==username and user.get("password")==password, cls.get_users()))[0]
+    def get_user(cls,username,password)->dict:
+        user = list(filter(lambda user: user.get("username")==username and str(user.get("password"))==password, cls.get_users()))[0]
         
-        print(user)
+        return user
 
     def sign_up(self):
         user = {
